@@ -20,7 +20,7 @@ function calculateAtOne (atOffset: number, test: string[], address: string): Gen
 
 function calculateAt (atOffset: number, test: string[][], address: string): GeneratorCalculation {
   let bestCount = 0;
-  let bestOffset = 1;
+  let bestOffset = atOffset;
 
   for (let i = 0, count = test.length; i < count; i++) {
     const { count, offset } = calculateAtOne(atOffset, test[i], address);
@@ -42,7 +42,7 @@ export default function calculate (test: string[][], _address: string, { atOffse
     ? _address
     : _address.toLowerCase();
 
-  if (atOffset > 0) {
+  if (atOffset >= 0) {
     return calculateAt(atOffset, test, address);
   }
 
